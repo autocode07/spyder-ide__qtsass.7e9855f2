@@ -95,8 +95,33 @@ class QLinearGradientConformer(Conformer):
 
     def to_qss(self, css):
         """Handled by qlineargradient function passed to sass.compile"""
-
-        return css
+    
+        # Pattern to match the SCSS format: qlineargradient(0, 0, 0, 0, (0 red, 1 blue))
+        scss_pattern = re.compile(
+            r'qlineargradient\(\s*'
+            r'([^,]+),\s*([^,]+),\s*([^,]+),\s*([^,]+),\s*'  # x1, y1, x2, y2
+            r'\(([^)]+)\)'  # stops in parentheses
+            r'\)',
+            re.MULTILINE
+        )
+    
+        def replace_gradient(match):
+            x1, y1, x2, y2, stops = match.groups()
+        
+            # Build coordinate part
+            coords = f"x1: {x1.strip()}, y1: {y1.strip()}, x2: {x2.strip()}, y2: {y2.strip()}"
+        
+            # Build stops part
+            stop_parts = []
+            for stop in stops.split(','):
+                stop = stop.strip()
+                if stop:
+                    stop_parts.append(f"stop: {stop}")
+            stops_str = ', '.join(stop_parts)
+        
+            return f"qlineargradient({coords}, {stops_str})"
+    
+        return scss_pattern.sub(replace_gradient, css)
 
 
 conformers = [c() for c in Conformer.__subclasses__() if c is not Conformer]
