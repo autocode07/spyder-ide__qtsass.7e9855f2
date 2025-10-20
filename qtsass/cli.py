@@ -28,24 +28,27 @@ _log = logging.getLogger(__name__)
 
 def create_parser():
     """Create qtsass's cli parser."""
-
     parser = argparse.ArgumentParser(
-        prog='QtSASS',
-        description='Compile a Qt compliant CSS file from a SASS stylesheet.',
+        description='Compile SASS/SCSS files to Qt stylesheets',
+        prog='qtsass'
     )
-    parser.add_argument('input', type=str, help='The SASS stylesheet file.')
+    
     parser.add_argument(
-        '-o',
-        '--output',
-        type=str,
-        help='The path of the generated Qt compliant CSS file.'
+        'input',
+        help='Input SASS/SCSS file or directory to compile'
     )
+    
     parser.add_argument(
-        '-w',
+        '-o', '--output',
+        help='Output CSS file or directory'
+    )
+    
+    parser.add_argument(
         '--watch',
         action='store_true',
-        help='If set, recompile when the source file changes.'
+        help='Watch input for changes and recompile automatically'
     )
+    
     return parser
 
 
