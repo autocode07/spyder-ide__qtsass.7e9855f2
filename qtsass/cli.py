@@ -56,25 +56,6 @@ def main(args):
     file_mode = os.path.isfile(args.input)
     dir_mode = os.path.isdir(args.input)
 
-    if file_mode and not args.output:
-        css = compile(args.input)
-        print(css)
-        sys.exit(0)
-
-    elif file_mode:
-        compile_filename(args.input, args.output)
-
-    elif dir_mode and not args.output:
-        print('Error: missing required option: -o/--output')
-        sys.exit(1)
-
-    elif dir_mode:
-        compile_dirname(args.input, args.output)
-
-    else:
-        print('Error: input must be a file or a directory')
-        sys.exit(1)
-
     if args.watch:
         _log.info('qtsass is watching {}...'.format(args.input))
         observer = watch(args.input, args.output)
